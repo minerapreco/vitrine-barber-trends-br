@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barber Trends BR | Melhores Achados para Barbeiros e Estilo Masculino</title>
+  <link rel="icon" type="image/png" href="logo-BTBr.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0d0d0d;
+      --bg-card: #161618;
+      --border-metal: #2e2e32;
+      --silver-light: #f3f4f6;
+      --silver-muted: #9ca3af;
+      --red-accent: #e50914;
+      --red-hover: #ff1e27;
+      --green-discount: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 50% 0%, #1f1f23 0%, #0d0d0d 70%);
+      color: var(--silver-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Cabeçalho */
+    header {
+      background: linear-gradient(180deg, #18181b 0%, #0d0d0d 100%);
+      border-bottom: 2px solid var(--red-accent);
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .brand-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 115px;
+      height: 115px;
+      object-fit: contain;
+      border-radius: 16px;
+      filter: drop-shadow(0 4px 12px rgba(229, 9, 20, 0.25));
+    }
+
+    .brand-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #b0b3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--silver-muted);
+      max-width: 520px;
+    }
+
+    /* Barra de Busca e Filtros */
+    .controls {
+      max-width: 1100px;
+      width: 100%;
+      margin: 24px auto 12px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border-metal);
+      background-color: var(--bg-card);
+      color: var(--silver-light);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--red-accent);
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--red-accent) var(--bg-dark);
+    }
+
+    .cat-btn {
+      background-color: var(--bg-card);
+      color: var(--silver-muted);
+      border: 1px solid var(--border-metal);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .cat-btn:hover,
+    .cat-btn.active {
+      background-color: var(--red-accent);
+      color: #ffffff;
+      border-color: var(--red-accent);
+    }
+
+    /* Grade de Produtos */
+    main {
+      max-width: 1100px;
+      width: 100%;
+      margin: 12px auto 40px;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .status-bar {
+      font-size: 0.8rem;
+      color: var(--silver-muted);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-metal);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #52525b;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .card-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .badge-cat {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: rgba(13, 13, 13, 0.88);
+      color: var(--silver-light);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-metal);
+      text-transform: uppercase;
+    }
+
+    .badge-rating {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background-color: #18181b;
+      color: #facc15;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #3f3f46;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--silver-light);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      font-size: 0.75rem;
+      color: var(--silver-muted);
+    }
+
+    .price-block {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #26262a;
+    }
+
+    .old-price {
+      font-size: 0.78rem;
+      color: var(--silver-muted);
+      text-decoration: line-through;
+      display: block;
+    }
+
+    .current-price {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .buy-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(180deg, var(--red-hover) 0%, var(--red-accent) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 8px;
+      transition: filter 0.2s;
+    }
+
+    .buy-btn:hover {
+      filter: brightness(1.15);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--silver-muted);
+      grid-column: 1 / -1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      border-top: 1px solid var(--border-metal);
+      font-size: 0.75rem;
+      color: var(--silver-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-container">
+      <img src="logo-BTBr.png" alt="Barber Trends BR" class="brand-logo" />
+      <h1 class="brand-title">Barber Trends BR</h1>
+      <p class="brand-subtitle">Curadoria automática das máquinas, ferramentas e produtos masculinos mais bem avaliados do Mercado Livre.</p>
+    </div>
+  </header>
+
+  <section class="controls">
+    <input type="text" id="searchInput" class="search-box" placeholder="Buscar máquina, pomada, navalhete, shaver..." />
+    <div class="categories" id="categoryBar">
+      <button class="cat-btn active" data-cat="TODOS">Todos os Achados</button>
+    </div>
+  </section>
+
+  <main>
+    <div class="status-bar">
+      <span id="itemCount">Carregando ofertas...</span>
+      <span id="lastUpdate"></span>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <footer>
+    <p>Barber Trends BR &copy; 2026 — Seleção automática de ofertas verificadas (Nota &ge; 4.8). Os preços podem sofrer alteração no Mercado Livre.</p>
+  </footer>
+
+  <script>
+    let allProducts = [];
+    let currentCategory = 'TODOS';
+
+    function formatCurrency(value) {
+      if (!value) return '';
+      return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    async function loadVitrine() {
+      try {
+        // Evita cache antigo adicionando timestamp
+        const response = await fetch(`vitrine.json?v=${Date.now()}`);
+        if (!response.ok) throw new Error('Falha ao carregar vitrine.json');
+        
+        const data = await response.json();
+        allProducts = Array.isArray(data) ? data : (data.produtos || []);
+        
+        if (data.atualizado_em) {
+          document.getElementById('lastUpdate').textContent = `Atualizado: ${data.atualizado_em}`;
+        }
+
+        renderCategories();
+        renderProducts();
+      } catch (err) {
+        document.getElementById('productGrid').innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhuma oferta carregada ainda</h3>
+            <p>Execute o robô Barber Trends BR para preencher a vitrine automaticamente.</p>
+          </div>
+        `;
+        document.getElementById('itemCount').textContent = '0 produtos';
+      }
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById('categoryBar');
+      const cats = [...new Set(allProducts.map(p => p.categoria).filter(Boolean))];
+      
+      bar.innerHTML = `<button class="cat-btn active" data-cat="TODOS">Todos os Achados</button>`;
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'cat-btn';
+        btn.dataset.cat = cat;
+        btn.textContent = cat;
+        bar.appendChild(btn);
+      });
+
+      bar.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bar.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCategory = btn.dataset.cat;
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const term = document.getElementById('searchInput').value.toLowerCase().trim();
+
+      const filtered = allProducts.filter(item => {
+        const matchCat = currentCategory === 'TODOS' || item.categoria === currentCategory;
+        const matchTerm = !term || (item.titulo && item.titulo.toLowerCase().includes(term));
+        return matchCat && matchTerm;
+      });
+
+      document.getElementById('itemCount').textContent = `${filtered.length} oferta(s) selecionada(s)`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Nenhum produto encontrado para este filtro.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="card-img-wrap">
+            ${item.categoria ? `<span class="badge-cat">${item.categoria}</span>` : ''}
+            <img src="${item.imagem}" alt="${item.titulo}" loading="lazy" />
+            ${item.nota ? `<span class="badge-rating">★ ${item.nota}</span>` : ''}
+          </div>
+          <div class="card-body">
+            <h2 class="card-title" title="${item.titulo}">${item.titulo}</h2>
+            <span class="card-meta">${item.vendas ? `+${item.vendas} vendidos` : 'Alta avaliação no Mercado Livre'}</span>
+            <div class="price-block">
+              ${item.preco_antigo ? `<span class="old-price">${formatCurrency(item.preco_antigo)}</span>` : ''}
+              <span class="current-price">${formatCurrency(item.preco)}</span>
+              <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="buy-btn">Ver no Mercado Livre</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderProducts);
+    loadVitrine();
+  </script>
+</body>
+</html>
