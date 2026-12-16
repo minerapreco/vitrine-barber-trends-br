@@ -332,13 +332,21 @@
     let currentCategory = 'TODOS';
 
     function formatCurrency(value) {
-      if (!value) return '';
-      return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      if (value === null || value === undefined || value === '') return '';
+      if (typeof value === 'number' && Number.isFinite(value)) {
+        return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+      const str = String(value).trim();
+      if (str.startsWith('R$')) return str;
+      const numeric = Number(str.replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.'));
+      if (Number.isFinite(numeric)) {
+        return numeric.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+      return str;
     }
 
     async function loadVitrine() {
       try {
-        // Evita cache antigo adicionando timestamp
         const response = await fetch(`vitrine.json?v=${Date.now()}`);
         if (!response.ok) throw new Error('Falha ao carregar vitrine.json');
         
@@ -402,24 +410,30 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(item => `
-        <article class="card">
-          <div class="card-img-wrap">
-            ${item.categoria ? `<span class="badge-cat">${item.categoria}</span>` : ''}
-            <img src="${item.imagem}" alt="${item.titulo}" loading="lazy" />
-            ${item.nota ? `<span class="badge-rating">★ ${item.nota}</span>` : ''}
-          </div>
-          <div class="card-body">
-            <h2 class="card-title" title="${item.titulo}">${item.titulo}</h2>
-            <span class="card-meta">${item.vendas ? `+${item.vendas} vendidos` : 'Alta avaliação no Mercado Livre'}</span>
-            <div class="price-block">
-              ${item.preco_antigo ? `<span class="old-price">${formatCurrency(item.preco_antigo)}</span>` : ''}
-              <span class="current-price">${formatCurrency(item.preco)}</span>
-              <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="buy-btn">Ver no Mercado Livre</a>
+      grid.innerHTML = filtered.map(item => {
+        const precoAtual = formatCurrency(item.precoDesconto || item.preco);
+        const precoCheio = formatCurrency(item.preco_antigo || item.preco);
+        const mostrarAntigo = precoCheio && precoAtual && precoCheio !== precoAtual;
+
+        return `
+          <article class="card">
+            <div class="card-img-wrap">
+              ${item.categoria ? `<span class="badge-cat">${item.categoria}</span>` : ''}
+              <img src="${item.imagem}" alt="${item.titulo}" loading="lazy" />
+              ${item.nota ? `<span class="badge-rating">★ ${item.nota}</span>` : ''}
             </div>
-          </div>
-        </article>
-      `).join('');
+            <div class="card-body">
+              <h2 class="card-title" title="${item.titulo}">${item.titulo}</h2>
+              <span class="card-meta">${item.vendas ? `+${item.vendas} vendidos` : 'Alta avaliação no Mercado Livre'}</span>
+              <div class="price-block">
+                ${mostrarAntigo ? `<span class="old-price">${precoCheio}</span>` : ''}
+                <span class="current-price">${precoAtual}</span>
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="buy-btn">Ver no Mercado Livre</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     document.getElementById('searchInput').addEventListener('input', renderProducts);
