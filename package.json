@@ -1,0 +1,21 @@
+{
+  "name": "minerapreco",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test:ml": "node test-ml.mjs",
+    "collect": "node src/collector.mjs",
+    "vitrine": "node src/vitrine.mjs"
+  },
+  "dependencies": {
+    "axios": "^1.21.1",
+    "dotenv": "^16.6.1",
+    "playwright": "^1.65.1",
+    "sharp": "^0.35.6"
+  },
+  "description": "",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
