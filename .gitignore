@@ -1,4 +1,4 @@
-node_modules/ 
-.env 
-perfil-ml/ 
-postados.json
+node_modules/
+perfil-ml/
+.env
+*.log
