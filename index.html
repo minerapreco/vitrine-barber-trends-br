@@ -61,14 +61,7 @@
       padding: 10px 0;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      min-width: 0;
-    }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; min-width:0; flex:1 1 auto; }
 
     .brand img {
       width: 42px;
@@ -80,14 +73,7 @@
       flex-shrink: 0;
     }
 
-    .brand-title {
-      font-size: 0.98rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .brand-title { font-weight:800; letter-spacing:0.4px; font-size:clamp(0.92rem, 3.8vw, 1.18rem); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
     .brand-sub {
       font-size: 0.72rem;
@@ -104,11 +90,7 @@
       justify-content: flex-end;
     }
 
-    .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 130px;
-    }
+    .search-box { position:relative; flex:0 1 280px; min-width:150px; }
 
     .search-box input {
       width: 100%;
@@ -400,8 +382,7 @@
           <img src="logo-BTBr.png" alt="Barber Trends BR" onerror="this.style.display='none'" />
           <div>
             <div class="brand-title">BARBER TRENDS BR</div>
-            <div class="brand-sub">Curadoria Mercado Livre</div>
-          </div>
+</div>
         </a>
 
         <div class="header-controls">
@@ -582,3 +563,4 @@
   </script>
 </body>
 </html>
+<style>@media (max-width:600px){ .header-inner{ flex-wrap:wrap; gap:10px; } .brand{ flex:1 1 100%; } .search-box{ flex:1 1 100%; min-width:0; max-width:100%; } }</style>
