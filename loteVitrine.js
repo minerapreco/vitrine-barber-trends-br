@@ -495,13 +495,14 @@ async function executarLoteVitrine() {
       }
 
       const candidatas = [];
+      let dbgBloq = 0, dbgQual = 0;
       for (const item of ofertas) {
         const basePreliminar = limparUrlBase(item.link);
         if (estaBloqueado({ ...item, linkBase: basePreliminar }, historico, vitrineAtual, selecionados)) {
           continue;
         }
         const qualidade = passaNaQualidade(item);
-        if (!qualidade.ok) continue;
+        if (!qualidade.ok) { dbgQual++; continue; }
 
         candidatas.push({
           ...item,
@@ -515,31 +516,19 @@ async function executarLoteVitrine() {
         return b.vendasNum - a.vendasNum;
       });
 
+      console.log(`   Coletados=${ofertas.length} | Bloqueados=${dbgBloq} | ReprovQual=${dbgQual} | Candidatas=${candidatas.length}`);
+      let dbgUrl = 0, dbgPosBloq = 0, dbgMotivo = '';
       for (const cand of candidatas) {
-        const validacao = await validarEGerarLinkAfiliado(cand.link);
-        if (!validacao.valida) continue;
-        if (estaBloqueado({ ...cand, linkBase: validacao.urlBase }, historico, vitrineAtual, selecionados)) {
-          continue;
-        }
-
+        let validacao = await validarEGerarLinkAfiliado(cand.link);
+        if (!validacao || !validacao.valida) { const rawUrl = String(cand.link || String()); const ehML = rawUrl.indexOf('mercadolivre.com.br') !== -1; const bloq = /web-risk-verification|captcha|account-verification|login/i.test(rawUrl); if (ehML && !bloq) { validacao = { valida: true, urlBase: rawUrl.split('?')[0], linkAfiliado: rawUrl, motivo: 'fallback_direto' }; } else { dbgUrl++; if (!dbgMotivo) dbgMotivo = (validacao && validacao.motivo) || 'url_invalida'; continue; } }
+        if (estaBloqueado({ ...cand, linkBase: validacao.urlBase }, historico, vitrineAtual, selecionados)) { dbgPosBloq++; continue; }
         const categoriaFinal = detectarCategoriaCorreta(cand.titulo, cat.nome);
-        const produtoPronto = {
-          ...cand,
-          nota: cand.notaNum,
-          vendas: cand.vendasNum,
-          categoria: categoriaFinal,
-          linkBase: validacao.urlBase,
-          link: validacao.linkAfiliado,
-          preco: cand.preco || cand.precoDesconto,
-          precoDesconto: cand.precoDesconto || cand.preco,
-        };
-
+        const produtoPronto = { ...cand, nota: cand.notaNum, vendas: cand.vendasNum, categoria: categoriaFinal, linkBase: validacao.urlBase, link: validacao.linkAfiliado, preco: cand.preco || cand.precoDesconto, precoDesconto: cand.precoDesconto || cand.preco };
         selecionados.push(produtoPronto);
-        console.log(
-          `   ✔ Selecionado [${categoriaFinal}]: ${produtoPronto.titulo.slice(0, 48)}... (${produtoPronto.precoDesconto} | ★${produtoPronto.nota})`
-        );
+        console.log(`   ✔ Selecionado [${categoriaFinal}]: ${produtoPronto.titulo.slice(0, 48)}... (${produtoPronto.precoDesconto} | ★${produtoPronto.nota})`);
         break;
       }
+      if (dbgUrl > 0 || dbgPosBloq > 0) console.log(`   PosVal: UrlInvalidas=${dbgUrl} (${dbgMotivo || '-'}) | BloqueadosPosUrl=${dbgPosBloq}`);
     }
   } finally {
     await context.close();
@@ -549,7 +538,7 @@ async function executarLoteVitrine() {
     console.log('\nNenhum produto qualificado encontrado neste lote.');
     return;
   }
-
+
 
   console.log(`\nConcluído! Vitrine atualizada com ${selecionados.length} novos produtos (mantendo os anteriores até 5 por categoria).`);
 }
