@@ -19,17 +19,19 @@ const TRACKING_PARAMS = [
   'forceInApp',
   'ref',
   'tid',
+  'go_url',
 ];
 
 function desembrulharUrl(rawUrl) {
   let atual = rawUrl.trim();
 
-  // Se o Mercado Livre redirecionou para /gz/account-verification?go=URL_REAL, extrai o "go"
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     try {
       const u = new URL(atual);
       if (u.pathname.includes('/account-verification') && u.searchParams.has('go')) {
         atual = decodeURIComponent(u.searchParams.get('go'));
+      } else if (u.pathname.includes('web-risk-verification') && u.searchParams.has('go_url')) {
+        atual = decodeURIComponent(u.searchParams.get('go_url'));
       } else {
         break;
       }
@@ -99,17 +101,20 @@ export async function validarEGerarLinkAfiliado(rawUrl) {
     const urlBase = limparUrlBase(urlResolvida);
 
     if (!urlBase) {
-      return { valida: false, motivo: 'Domínio inválido após redirecionamento' };
+      return { valida: false, motivo: 'Dominio invalido apos redirecionamento' };
     }
 
+    const alvoChecagem = (urlResolvida + ' ' + urlBase).toLowerCase();
     if (
-      urlBase.includes('/gz/web-error') ||
-      urlBase.includes('/account-verification') ||
-      urlBase.includes('/login') ||
-      urlBase.includes('404') ||
-      urlBase.includes('click1.mercadolivre')
+      alvoChecagem.includes('web-risk-verification') ||
+      alvoChecagem.includes('/captcha/wall') ||
+      alvoChecagem.includes('/gz/web-error') ||
+      alvoChecagem.includes('/account-verification') ||
+      alvoChecagem.includes('/login') ||
+      alvoChecagem.includes('404') ||
+      alvoChecagem.includes('click1.mercadolivre')
     ) {
-      return { valida: false, motivo: 'Redirecionou para login ou página inválida' };
+      return { valida: false, motivo: 'Bloqueado por captcha/verificacao ou login' };
     }
 
     const linkAfiliado = adicionarAfiliado(urlBase);
@@ -123,7 +128,7 @@ export async function validarEGerarLinkAfiliado(rawUrl) {
   } catch (err) {
     return {
       valida: false,
-      motivo: `Falha ao abrir link (${err.response?.status || err.code || err.message})`,
+      motivo: 'Falha ao abrir link (' + (err.response?.status || err.code || err.message) + ')',
     };
   }
 }
