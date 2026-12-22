@@ -541,6 +541,10 @@ async function executarLoteVitrine() {
   }
 
 
+  salvarLoteNaVitrine(selecionados);
+  salvarUltimoLote(selecionados);
+  gerarResumoELegendasLote(selecionados);
+  salvarNoHistoricoEmLote(selecionados);
   console.log(`\nConcluído! Vitrine atualizada com ${selecionados.length} novos produtos (mantendo os anteriores até 5 por categoria).`);
 }
 
