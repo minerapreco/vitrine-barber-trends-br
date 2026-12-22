@@ -528,7 +528,8 @@ async function executarLoteVitrine() {
         console.log(`   ✔ Selecionado [${categoriaFinal}]: ${produtoPronto.titulo.slice(0, 48)}... (${produtoPronto.precoDesconto} | ★${produtoPronto.nota})`);
         break;
       }
-      if (dbgUrl > 0 || dbgPosBloq > 0) console.log(`   PosVal: UrlInvalidas=${dbgUrl} (${dbgMotivo || '-'}) | BloqueadosPosUrl=${dbgPosBloq}`);
+      if (dbgUrl > 0 || dbgPosBloq > 0) await new Promise(r => setTimeout(r, 5000));
+      console.log(`   PosVal: UrlInvalidas=${dbgUrl} (${dbgMotivo || '-'}) | BloqueadosPosUrl=${dbgPosBloq}`);
     }
   } finally {
     await context.close();
