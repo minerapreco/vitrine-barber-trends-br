@@ -81,16 +81,9 @@
       font-weight: 600;
     }
 
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-      max-width: 460px;
-      justify-content: flex-end;
-    }
+    .header-controls { display:flex; align-items:center; gap:8px; flex:1 1 auto; max-width:460px; min-width:0; justify-content:flex-end; }
 
-    .search-box { position:relative; flex:0 1 280px; min-width:150px; }
+    .search-box { position:relative; flex:1 1 240px; min-width:140px; }
 
     .search-box input {
       width: 100%;
@@ -373,6 +366,8 @@
       display: inline-flex;
     }
   </style>
+
+<style>@media (max-width:640px){ .header-row{ flex-wrap:wrap; gap:8px; padding:10px 0 8px; } .brand{ flex:1 1 100%; } .header-controls{ flex:1 1 100%; max-width:100%; justify-content:space-between; } .search-box{ flex:1 1 auto; min-width:0; } .search-box input{ height:40px; font-size:0.9rem; } }</style>
 </head>
 <body>
   <header class="topbar-sticky">
@@ -563,4 +558,3 @@
   </script>
 </body>
 </html>
-<style>@media (max-width:600px){ .header-inner{ flex-wrap:wrap; gap:10px; } .brand{ flex:1 1 100%; } .search-box{ flex:1 1 100%; min-width:0; max-width:100%; } }</style>
